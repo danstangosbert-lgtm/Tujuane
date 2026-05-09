@@ -1,34 +1,152 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tujuane - Usafiri wa Haraka TZ</title>
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:system-ui;background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-    .card{background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:40px 30px;text-align:center;max-width:400px;width:100%}
-    h1{font-size:2.8rem;color:#22d3ee;margin-bottom:10px}
-    .tag{color:#94a3b8;font-size:1.1rem;margin-bottom:30px}
-    .btn{background:#22d3ee;color:#0f172a;padding:16px 32px;border:none;border-radius:12px;font-size:1.1rem;font-weight:700;width:100%;margin:10px 0;cursor:pointer}
-    .btn2{background:transparent;color:#22d3ee;border:2px solid #22d3ee}
-    .stats{display:flex;justify-content:space-around;margin:30px 0}
-    .stat h3{color:#22d3ee;font-size:1.5rem}
-    .stat p{color:#94a3b8;font-size:0.9rem}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUJUANE - Tafuta Rafiki, Mwenza au Ndoa</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root { --primary: #22d3ee; --dark: #0f172a; --card: rgba(255,255,255,0.05); }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--dark); color: white; margin: 0; padding: 15px; line-height: 1.5; }
+        .header { text-align: center; padding: 30px 10px; }
+        .header h1 { color: var(--primary); margin: 0; font-size: 2.5rem; letter-spacing: 2px; }
+        
+        /* Grid ya Picha */
+        .card-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 30px; }
+        .card { background: var(--card); border-radius: 12px; padding: 8px; text-align: center; position: relative; border: 1px solid rgba(255,255,255,0.1); }
+        .profile-img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; transition: 0.3s; }
+        
+        /* Blur Logic */
+        .blurred { filter: blur(15px); pointer-events: none; }
+        .pay-overlay { position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.8); padding: 5px 10px; border-radius: 5px; font-size: 11px; color: var(--primary); font-weight: bold; width: 80%; }
+        
+        /* Buttons */
+        .btn-sub { display: block; background: var(--primary); color: var(--dark); text-decoration: none; text-align: center; padding: 15px; border-radius: 10px; font-weight: bold; margin: 20px 0; font-size: 1.1rem; }
+        
+        /* Form ya Upload */
+        .form-section { background: var(--card); padding: 20px; border-radius: 15px; border: 1px dashed var(--primary); }
+        .form-section h3 { margin-top: 0; color: var(--primary); }
+        input, textarea, select { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: white; box-sizing: border-box; }
+        .btn-upload { width: 100%; padding: 12px; background: white; color: var(--dark); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    </style>
 </head>
 <body>
-  <div class="card">
-    <h1>🚗 Tujuane</h1>
-    <p class="tag">Usafiri wa haraka na salama Tanzania</p>
-    <div class="stats">
-      <div class="stat"><h3>24/7</h3><p>Huduma</p></div>
-      <div class="stat"><h3>1K+</h3><p>Madereva</p></div>
-      <div class="stat"><h3>5★</h3><p>Rating</p></div>
+
+    <div class="header">
+        <h1>TUJUANE</h1>
+        <p>Pata marafiki na wenza makini Tanzania</p>
     </div>
-    <button class="btn" onclick="alert('Karibu Tujuane! App kamili inakuja hivi karibuni 🇹🇿')">Omba Usafiri</button>
-    <button class="btn btn2" onclick="alert('Jiunge kama dereva wa Tujuane')">Kuwa Dereva</button>
-    <p style="margin-top:30px;color:#64748b;font-size:0.8rem">© 2026 Tujuane TZ - Imehifadhiwa Firebase</p>
-  </div>
+
+    <!-- Sehemu ya kuona watu -->
+    <div id="user-list" class="card-container">
+        <p style="text-align:center; width:100%; opacity: 0.6;">Inapakia watu walio karibu nawe...</p>
+    </div>
+
+    <!-- Link ya Malipo -->
+    <a href="https://pay.azampay.co.tz/link/Tujuane" class="btn-sub">Lupia 5,000/= Ufungue Picha & Details</a>
+
+    <!-- Sehemu ya Kupandisha Tangazo -->
+    <div class="form-section">
+        <h3>Weka Tangazo Lako (Bure)</h3>
+        <p style="font-size: 13px; opacity: 0.8;">Jaza fomu hii ili wengine wakuone. Picha zako zitakuwa blur kwa wengine mpaka walipie.</p>
+        
+        <input type="text" id="name" placeholder="Jina lako (mfano: Anna)">
+        <select id="lengo">
+            <option value="Rafiki">Natafuta Rafiki</option>
+            <option value="Mchumba">Natafuta Mchumba</option>
+            <option value="Ndoa">Natafuta Ndoa</option>
+        </select>
+        <textarea id="bio" rows="3" placeholder="Elezea sifa zako na unachotafuta..."></textarea>
+        
+        <p style="font-size: 12px; margin: 5px 0;">Chagua picha (3-10):</p>
+        <input type="file" id="photos" multiple accept="image/*">
+        
+        <button class="btn-upload" onclick="saveUser()">Tuma Tangazo Lako</button>
+    </div>
+
+    <p style="text-align: center; font-size: 11px; opacity: 0.5; margin-top: 30px;">&copy; 2026 TUJUANE Community</p>
+
+    <!-- FIREBASE SCRIPTS (Yenye namba zako kamili) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Hizi hapa ni namba zako kutoka image_9.png zilizounganishwa tayari
+        const firebaseConfig = {
+            apiKey: "AIzaSyCrYz1PC3Rc6RFYoO7fbk52ADv-u-0g",
+            authDomain: "tujuane-77220.firebaseapp.com",
+            projectId: "tujuane-77220",
+            storageBucket: "tujuane-77220.firebasestorage.app",
+            messagingSenderId: "206892105649",
+            appId: "1:206892105649:web:796c074104aa9f74313f8d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Kazi ya kuonyesha watumiaji hewani
+        async function loadUsers() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "users"));
+                const container = document.getElementById('user-list');
+                container.innerHTML = '';
+                
+                // Hali ya malipo (Kwa kuanzia imewekwa FALSE ili picha ziwe blur)
+                let isPaid = false; 
+
+                if (querySnapshot.empty) {
+                    container.innerHTML = '<p style="text-align:center; width:100%;">Hakuna matangazo bado.</p>';
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const user = doc.data();
+                    const blurClass = isPaid ? "" : "blurred";
+                    const overlay = isPaid ? "" : `<div class="pay-overlay">LIPIA UONE</div>`;
+                    
+                    container.innerHTML += `
+                        <div class="card">
+                            <img src="${user.photo || 'https://via.placeholder.com/150'}" class="profile-img ${blurClass}">
+                            ${overlay}
+                            <h4 style="margin: 8px 0 2px 0;">${user.name.substring(0, 3)}...</h4>
+                            <p style="font-size:11px; margin:0; color: var(--primary);">${user.lengo}</p>
+                        </div>
+                    `;
+                });
+            } catch (e) {
+                console.error("Error loading users: ", e);
+            }
+        }
+
+        // Kazi ya kusave mtu mpya kwenye database
+        window.saveUser = async function() {
+            const name = document.getElementById('name').value;
+            const bio = document.getElementById('bio').value;
+            const lengo = document.getElementById('lengo').value;
+
+            if(!name || !bio) {
+                alert("Tafadhali jaza jina na maelezo!");
+                return;
+            }
+
+            try {
+                await addDoc(collection(db, "users"), {
+                    name: name,
+                    bio: bio,
+                    lengo: lengo,
+                    isPaid: false,
+                    status: "pending",
+                    createdAt: new Date()
+                });
+                alert("Hongera! Tangazo lako limepokelewa na linakaguliwa.");
+                location.reload();
+            } catch (e) {
+                alert("Samahani, jaribu tena baadaye.");
+                console.error("Error adding document: ", e);
+            }
+        }
+
+        loadUsers();
+    </script>
 </body>
 </html>
